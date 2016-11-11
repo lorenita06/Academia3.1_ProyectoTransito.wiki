@@ -1,3 +1,4 @@
+![](https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRT5BSIImyg9olMcWwjTgA0AQ4uhorwQ-FEiqEtsclBWOhmjRyP)
 ###Pasos para desarrollar un proyecto
 
 El presente trabajo tiene como objetivo detallar como elaborar un proyecto en python, en este caso tenemos como ejemplo el ***Proyecto Transito.***
