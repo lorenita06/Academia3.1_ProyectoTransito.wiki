@@ -6,7 +6,7 @@ El presente trabajo tiene como objetivo detallar como elaborar un proyecto en py
 
 ####Proceso de Desarrollo
 
-Para empezar a crear un proyecto debemos primeramente seguir unos pasos como instalación de postgres que nos sirvira para la creación de la base de datos que mas adelante se conectara con el proyecto se detalla a continuación:
+Para empezar a crear un proyecto debemos primeramente seguir unos pasos como instalación de postgres que nos sirvira para la creación de la base de datos que mas adelante se conectara con el proyecto que se detalla a continuación:
 
 ####1. Intalacion de postgres
 ````````````````
@@ -26,7 +26,7 @@ sudo easy_install pip
 sudo pip install virtualenv
 sudo easy_install virtualenv
 ````````````````
-####4. Abrimos una carpeta donde creara el entorno con el siguiente comando:
+####4. Abrimos una carpeta donde se creara el entorno con el siguiente comando:
 ````````````````
 virtualenv /home/lorena/entonos/entorno1
 ````````````````
@@ -41,7 +41,7 @@ pip install ipython
 pip install psycopg2
 pip install django==1.8
 ````````````````
-Ya que hemos ejecutado todo esos comandos de instalación esta listo el entorno para proceder la creación del proyecto Transito en la cual primeramente creamos una base de datos con el nombre base_transito para lo cual ingresamos por medio del terminal de ubuntu a la base de datos postgres, seguimos los siguientes paso:
+Ya que hemos ejecutado todo estos comandos de instalación esta listo el entorno para proceder la creación del proyecto Transito en la cual primeramente creamos una base de datos con el nombre base_transito para lo cual ingresamos por medio del terminal de ubuntu a la base de datos postgres, seguimos los siguientes paso:
 
 ####7. Ingresando a la base de datos postgres  y creamos la base de datos:
 ````````````````
@@ -54,13 +54,13 @@ Create database base_transito owner postgres;
 psql -U postgres -W -h localhost base_transito < /home/lorena/Descargas/base-respaldo-sql
 ````````````````
 ![](https://github.com/lorenita06/academia_3.1/blob/master/importar.png?raw=true)
-###Creación del proyecto en Django
+####Creación del proyecto en Django
 ####9. Activamos el entorno, luego ingresamos a la carpeta que va almacenar nuestro proyecto y procedemos a ejecutar el siguiente comando que nos permite crear un proyecto, en este caso el proyecto transito:
 ````````````````
 django-admin startproject transito_ec
 ````````````````
 ![](https://github.com/lorenita06/academia_3.1/blob/master/proyecto.png?raw=true)
-####10.  Ingresamos al proyectos
+####10.  Ingresamos al proyecto
 ````````````````
 cd transito_ec
 ````````````````
@@ -78,13 +78,13 @@ DATABASES = {
 }
 ````````````````
 ![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla3.png?raw=true)
-####12. Una vez realizado la configuracion procedemos a ejecutar el comando inspectdb que nos permitira determinar una representacion del codigo del modelo, leyendo el diseño de las tablas de la base de datos existente de la siguiente manera:
+####12. Una vez realizado la configuracion procedemos a ejecutar el comando _inspectdb_ que nos permitira determinar una representacion del codigo del modelo, leyendo el diseño de las tablas de la base de datos existente de la siguiente manera:
 ````````````````
 python manage.py inspectdb > mimodelo.py
 ````````````````
 ![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla5.png?raw=true)
 
-####13. Una vez concluido el paso anteriors solo nos quedaria crear nuestra aplicación de la siguiente manera:
+####13. Una vez concluido los pasos anteriores solo nos quedaría crear nuestra aplicación de la siguiente manera:
 ````````````````
 python manage.py startapp autos
 ````````````````
@@ -98,19 +98,20 @@ Para que funcione correctamente y poder visualizar en el admin procedemos a segu
 ####15. Copiamos el código del modelado antes creado en el archivo models.py de la aplicación
 ![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla11.png?raw=true)
 ![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla6.png?raw=true)
-####16. Ejecutamos el siguiente comando:
+####16. Ejecutamos el siguiente comando que nos permitirá actualizar cambios que se haya realizado en el modelo :
 ````````````````
 python manage.py makemigrations autos
 ````````````````
 ![](https://github.com/lorenita06/academia_3.1/blob/master/make.png?raw=true)
-####17. Luego el comando 
+####17. Luego ejecutamos el siguiente comando para migrar la base de datos:
 ````````````````
 python manage.py migrate
 Si todo esta bien saldra OK
 ````````````````
 ![](https://github.com/lorenita06/academia_3.1/blob/master/migrate.png?raw=true)
 ####18. Para acceder al admin creamos un super usuario ejecutando el comando createsuperuser.
-####19. Para culminar agregamos las clase en el archivo admin de la aplicación
+
+####19. Para concluir agregamos las clase en el archivo admin de la aplicación
 ````````````````
 admin.site.register(Clasevehiculo)
 admin.site.register(Combustibles)
@@ -122,3 +123,9 @@ admin.site.register(Vehiculos)
 ````````````````
 python manage.py runserver
 ````````````````
+Nos aparecerá la siguiente pantalla donde ingresaremos el usuario y password creados anteriormente.
+![](https://github.com/lorenita06/academia_3.1/blob/master/super.png?raw=true)
+Una vez ingresado los datos correctamente ya podemos visualizar las tablas de nuestro modelado como se muestra en la siguiente pantalla:
+![](https://github.com/lorenita06/academia_3.1/blob/master/admin.png?raw=true)
+Hacemos clic en cualquier entidad se mostrara de la siguiente manera:
+![](https://github.com/lorenita06/academia_3.1/blob/master/res.png?raw=true)
