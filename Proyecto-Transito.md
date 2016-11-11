@@ -24,6 +24,7 @@ sudo apt-get install python-setuptools\
 ````````````````
 sudo easy_install pip
 sudo pip install virtualenv
+     ó
 sudo easy_install virtualenv
 ````````````````
 ####4. Abrimos una carpeta donde se creara el entorno con el siguiente comando:
