@@ -1,6 +1,5 @@
 
-
-## **Pasos para desarrollar un proyecto en Python**
+**Pasos para desarrollar un proyecto en Python**
 
 El presente trabajo tiene como objetivo detallar como elaborar un proyecto en python, en este caso tenemos como ejemplo el **Proyecto Transito.**
 
@@ -14,11 +13,11 @@ Para empezar a crear un proyecto debemos primeramente seguir unos pasos como ins
 
 **2. Instalacion de Python**
      sudo apt-get update
-   sudo apt-get install python.dev
+     sudo apt-get install python.dev
      sudo apt-get install python.dev tools
-   sudo apt-get install python-setuptools
+     sudo apt-get install python-setuptools
 
-3. Una vez instalado los pasos 1 y 2 procedemos a crear un entorno virtual que nos permitira mantener proyectos separados, cada uno con sus dependencias y versiones correspondientes como instalaciones de módulos específicos sin necesidad de instalar en todo el sistema y que a su vez si llegase a pasar un inconveniente en el transcurso del desarrollo del proyecto solo afectaria el entorno que esta trabajando, para lo cual ejecutamos los siguientes comandos para instalar un entono virtual:
+**3. Una vez instalado los pasos 1 y 2 procedemos a crear un entorno virtual que nos permitira mantener proyectos separados, cada uno con sus dependencias y versiones correspondientes como instalaciones de módulos específicos sin necesidad de instalar en todo el sistema y que a su vez si llegase a pasar un inconveniente en el transcurso del desarrollo del proyecto solo afectaria el entorno que esta trabajando, para lo cual ejecutamos los siguientes comandos para instalar un entono virtual:
 
      sudo easy_install pip
      sudo pip install virtualenv
