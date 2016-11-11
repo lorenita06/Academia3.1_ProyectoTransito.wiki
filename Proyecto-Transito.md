@@ -96,8 +96,8 @@ Para que funcione correctamente y poder visualizar en el admin procedemos a segu
 ####14. Agregar la app en el settings
 ![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla9.png?raw=true)
 ####15. Copiamos el código del modelado del archivo mimodelo.py del proyecto en el archivo models.py de la aplicación
-![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla11.png?raw=true)
 ![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla6.png?raw=true)
+![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla11.png?raw=true)
 ####16. Ejecutamos el siguiente comando que nos permitirá actualizar cambios que se haya realizado en el modelo :
 ````````````````
 python manage.py makemigrations autos
