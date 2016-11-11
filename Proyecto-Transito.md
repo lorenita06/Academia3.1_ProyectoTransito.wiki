@@ -48,15 +48,18 @@ Ya que hemos ejecutado todo esos comandos de instalación esta listo el entorno 
 psql -U postgres
 Create database base_transito owner postgres;
 ````````````````
+![](https://github.com/lorenita06/academia_3.1/blob/master/base.png?raw=true)
 ####8. Una vez creada la base de datos procedemos a importar la base  teniendo en cuenta que debemos tener un archivo .sql. Entramos a la carpeta que se encuentra el archivo y ejecutamos el siguiente comando:
 ````````````````
 psql -U postgres -W -h localhost base_transito < /home/lorena/Descargas/base-respaldo-sql
 ````````````````
+![](https://github.com/lorenita06/academia_3.1/blob/master/importar.png?raw=true)
 ###Creación del proyecto en Django
 ####9. Activamos el entorno, luego ingresamos a la carpeta que va almacenar nuestro proyecto y procedemos a ejecutar el siguiente comando que nos permite crear un proyecto, en este caso el proyecto transito:
 ````````````````
 django-admin startproject transito_ec
 ````````````````
+![](https://github.com/lorenita06/academia_3.1/blob/master/proyecto.png?raw=true)
 ####10.  Ingresamos al proyectos
 ````````````````
 cd transito_ec
@@ -74,37 +77,38 @@ DATABASES = {
     }
 }
 ````````````````
+![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla3.png?raw=true)
 ####12. Una vez realizado la configuracion procedemos a ejecutar el comando inspectdb que nos permitira determinar una representacion del codigo del modelo, leyendo el diseño de las tablas de la base de datos existente de la siguiente manera:
 ````````````````
 python manage.py inspectdb > mimodelo.py
 ````````````````
+![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla5.png?raw=true)
+
 ####13. Una vez concluido el paso anteriors solo nos quedaria crear nuestra aplicación de la siguiente manera:
 ````````````````
 python manage.py startapp autos
 ````````````````
-Se creara una carpeta autos dentro de nuestro proyecto transito_ec que sera nuestra aplicación. Para que funcione correctamente y poder visualizar en el admin procedemos a seguir los siguientes pasos:
+![](https://github.com/lorenita06/academia_3.1/blob/master/app.png?raw=true)
+
+Se creara una carpeta autos dentro de nuestro proyecto transito_ec que sera nuestra aplicación. 
+![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla8.png?raw=true)
+Para que funcione correctamente y poder visualizar en el admin procedemos a seguir los siguientes pasos:
 ####14. Agregar la app en el settings
-````````````````
-INSTALLED_APPS = (
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'autos',
-)
-````````````````
+![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla9.png?raw=true)
 ####15. Copiamos el código del modelado antes creado en el archivo models.py de la aplicación
+![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla11.png?raw=true)
+![](https://github.com/lorenita06/academia_3.1/blob/master/pantalla6.png?raw=true)
 ####16. Ejecutamos el siguiente comando:
 ````````````````
 python manage.py makemigrations autos
 ````````````````
+![](https://github.com/lorenita06/academia_3.1/blob/master/make.png?raw=true)
 ####17. Luego el comando 
 ````````````````
 python manage.py migrate
 Si todo esta bien saldra OK
 ````````````````
+![](https://github.com/lorenita06/academia_3.1/blob/master/migrate.png?raw=true)
 ####18. Para acceder al admin creamos un super usuario ejecutando el comando createsuperuser.
 ####19. Para culminar agregamos las clase en el archivo admin de la aplicación
 ````````````````
