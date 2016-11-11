@@ -1,5 +1,4 @@
-
-                  ![](https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRT5BSIImyg9olMcWwjTgA0AQ4uhorwQ-FEiqEtsclBWOhmjRyP)
+                   ![](https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcRT5BSIImyg9olMcWwjTgA0AQ4uhorwQ-FEiqEtsclBWOhmjRyP)
 
 ## **Pasos para desarrollar un proyecto en Python**
 
