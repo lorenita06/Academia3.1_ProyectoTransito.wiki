@@ -28,4 +28,5 @@ Para empezar a crear un proyecto debemos primeramente seguir unos pasos como ins
 
 **5. Una vez creado el entorno procedemos activarlo con el siguiente comando:**
        source /home/lorena/entonos/entorno1/bin/activate
+
        **Nota:** Si desea desactivar el entorno colocar el comando **deactivate**
