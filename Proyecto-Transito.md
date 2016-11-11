@@ -43,7 +43,78 @@ pip install django==1.8
 ````````````````
 Ya que hemos ejecutado todo esos comandos de instalación esta listo el entorno para proceder la creación del proyecto Transito en la cual primeramente creamos una base de datos con el nombre base_transito para lo cual ingresamos por medio del terminal de ubuntu a la base de datos postgres, seguimos los siguientes paso:
 
-####7. Ingresando a la base de datos postgres:
+####7. Ingresando a la base de datos postgres  y creamos la base de datos:
 ````````````````
 psql -U postgres
+Create database base_transito owner postgres;
+````````````````
+####8. Una vez creada la base de datos procedemos a importar la base  teniendo en cuenta que debemos tener un archivo .sql. Entramos a la carpeta que se encuentra el archivo y ejecutamos el siguiente comando:
+````````````````
+psql -U postgres -W -h localhost base_transito < /home/lorena/Descargas/base-respaldo-sql
+````````````````
+###Creación del proyecto en Django
+####9. Activamos el entorno, luego ingresamos a la carpeta que va almacenar nuestro proyecto y procedemos a ejecutar el siguiente comando que nos permite crear un proyecto, en este caso el proyecto transito:
+````````````````
+django-admin startproject transito_ec
+````````````````
+####10.  Ingresamos al proyectos
+````````````````
+cd transito_ec
+````````````````
+####11. Configurar la base de datos en settings.py con los datos de la base anteriormente creada de la siguiente manera:
+````````````````
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'base_transito',
+	'USER': 'postgres',
+	'PASSWORD': 'lorena1234',
+	'HOST': '127.0.0.1',
+	'PORT': '5432',
+    }
+}
+````````````````
+####12. Una vez realizado la configuracion procedemos a ejecutar el comando inspectdb que nos permitira determinar una representacion del codigo del modelo, leyendo el diseño de las tablas de la base de datos existente de la siguiente manera:
+````````````````
+python manage.py inspectdb > mimodelo.py
+````````````````
+####13. Una vez concluido el paso anteriors solo nos quedaria crear nuestra aplicación de la siguiente manera:
+````````````````
+python manage.py startapp autos
+````````````````
+Se creara una carpeta autos dentro de nuestro proyecto transito_ec que sera nuestra aplicación. Para que funcione correctamente y poder visualizar en el admin procedemos a seguir los siguientes pasos:
+####14. Agregar la app en el settings
+````````````````
+INSTALLED_APPS = (
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'autos',
+)
+````````````````
+####15. Copiamos el código del modelado antes creado en el archivo models.py de la aplicación
+####16. Ejecutamos el siguiente comando:
+````````````````
+python manage.py makemigrations autos
+````````````````
+####17. Luego el comando 
+````````````````
+python manage.py migrate
+Si todo esta bien saldra OK
+````````````````
+####18. Para acceder al admin creamos un super usuario ejecutando el comando createsuperuser.
+####19. Para culminar agregamos las clase en el archivo admin de la aplicación
+````````````````
+admin.site.register(Clasevehiculo)
+admin.site.register(Combustibles)
+admin.site.register(Provincias)
+admin.site.register(Tipovehiculo)
+admin.site.register(Vehiculos)
+````````````````
+####20. Una vez realizado todo los pasos anteriores ya se procede acceder al admin desde el navegador ejecutando lo siguiente:
+````````````````
+python manage.py runserver
 ````````````````
